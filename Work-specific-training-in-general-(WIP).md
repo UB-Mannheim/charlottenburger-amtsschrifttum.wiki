@@ -1,4 +1,4 @@
-## Workspecific training
+## Work-specific training
 ### About
 A work-specific training builds on a pre-trained model that is re-trained with additional ground truth data to optimize text recognition results.
 
