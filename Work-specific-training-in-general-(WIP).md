@@ -15,14 +15,14 @@ The base model should already recognize the majority of the characters of the ch
 * Good fraktur / blackletter / old Antiqua models from UB-Mannheim:
   * [frak2021](https://ub-backup.bib.uni-mannheim.de/~stweil/tesstrain/frak2021/tessdata_best/)
   * [GT4HistOCR](https://ub-backup.bib.uni-mannheim.de/~stweil/tesstrain/GT4HistOCR/tessdata_best/)
-2. Generate ground truth data (see section: [Approaches](#General-Approaches-for-ground-truth-data))
+2. Generate ground truth data (see section: [General approaches](#General-Approaches-for-ground-truth-data))
 3. Re-train the base model:
 * [tesstrain](https://github.com/tesseract-ocr/tesstrain)
 4. Validate models:
 * [Dinglehopper](https://github.com/qurator-spk/dinglehopper)
 * [OCReval](https://github.com/eddieantonio/ocreval)
 
-## General Approaches for ground truth data 
+## General approaches for ground truth data 
 ### Synthetic ground truth
 1. Select a suitable text input containing the special characters, that are missing in your base model and should be trained
 2. Select a font that resembles the material (work or collection of works), you want to recognize
