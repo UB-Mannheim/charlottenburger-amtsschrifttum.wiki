@@ -9,7 +9,7 @@ Three main reasons for work-specific trainings:
 ## Workflow
 
 ### Tesseract
-1. Find a decent base model (only "best" models can be re-trained with Tesseract!)
+1. Find a decent base model (only "best" models can be re-trained with Tesseract!)   
 The base model should already recognize the majority of the characters of the chosen text (for example: choose a fraktur / blackletter model to recognize a text printed in fraktur / blackletter)
 * [tessdata-best](https://github.com/tesseract-ocr/tessdata_best)
 * Good fraktur / blackletter / old Antiqua models from UB-Mannheim:
