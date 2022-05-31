@@ -1,5 +1,4 @@
-## Work-specific training
-### About
+## About
 A work-specific training builds on a pre-trained model that is re-trained with additional ground truth data to optimize text recognition results.
 
 Three main reasons for work-specific trainings:
@@ -7,9 +6,9 @@ Three main reasons for work-specific trainings:
 * expand the character set to be recognized → historical currency symbols, astronomical or mathematical signs, etc.
 * specific mappings → for example: normalization of characters (long ſ → s)
 
-### Workflow
+## Workflow
 
-#### Tesseract
+### Tesseract
 1. Find a decent base model (only "best" models can be re-trained with Tesseract!)
 The base model should already recognize the majority of the characters of the chosen text (for example: choose a fraktur / blackletter model to recognize a text printed in fraktur / blackletter)
 * [tessdata-best](https://github.com/tesseract-ocr/tessdata_best)
@@ -23,14 +22,14 @@ The base model should already recognize the majority of the characters of the ch
 * [Dinglehopper](https://github.com/qurator-spk/dinglehopper)
 * [OCReval](https://github.com/eddieantonio/ocreval)
 
-### General Approaches for ground truth data 
-#### Synthetic ground truth
+## General Approaches for ground truth data 
+### Synthetic ground truth
 1. Select a suitable text input containing the special characters, that are missing in your base model and should be trained
 2. Select a font that resembles the material (work or collection of works), you want to recognize
 3. Render your text input using the selected font (e.g. Tesseract's Text2Image)
 4. Create line pairs (text / image)
 5. Normalize text if needed (e.g. Roman numerals to Latin characters)
-#### Real-world ground truth
+### Real-world ground truth
 1. Select a suitable text input containing the special characters, that are missing in your base model and should be trained
 2. Create a transcription of your text input (e.g. by using Transkribus or Aletheia)
 3. Create line pairs (text / image)
