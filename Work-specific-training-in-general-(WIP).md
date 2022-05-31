@@ -17,9 +17,10 @@ The base model should already recognize the majority of the characters of the ch
   * [frak2021](https://ub-backup.bib.uni-mannheim.de/~stweil/tesstrain/frak2021/tessdata_best/)
   * [GT4HistOCR](https://ub-backup.bib.uni-mannheim.de/~stweil/tesstrain/GT4HistOCR/tessdata_best/)
 2. Generate ground truth data (see section: [Approaches](#Approaches-for-ground-truth-data-production))
-3. Re-train the base model:
+3. Augment ground truth data
+4. Re-train the base model:
 * [tesstrain](https://github.com/tesseract-ocr/tesstrain)
-4. Validate models:
+5. Validate models:
 * [Dinglehopper](https://github.com/qurator-spk/dinglehopper)
 * [OCReval](https://github.com/eddieantonio/ocreval)
 
