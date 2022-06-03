@@ -1,7 +1,9 @@
 ## About
-On this page you will find information about different work-specific workflows based on the `charlottenburger-amtsschriftum dataset` with the ocr-engine tesseract. For many steps there are plenty of alternative tools. Feel free to adapt the workflow with your favorite tools. 
+On this page you will find information about different work-specific workflows based on the `charlottenburger-amtsschriftum dataset` with the ocr-engine tesseract. For many steps there are plenty of alternative tools. Feel free to adapt the workflow with your favorite ones. 
 
-We recommend the use of [virtual environments](https://docs.python.org/3/library/venv.html) for working with different Python scripts. In the following code examples we will therefore not explicitly mention this point again.
+The base models already perform very well on the source material, but among other things the currency symbols like the mark symbol are not recognized. This circumstance, as well as the opportunity to have a synthetic font that exactly matches the source material, invited to perform and compare different work-specific training workflows.
+
+We recommend the use of [Python's virtual environments](https://docs.python.org/3/library/venv.html). In the following code examples we will therefore not explicitly mention this point again or how to install them.
 
 ## Workflow
 
@@ -86,8 +88,13 @@ python3.8 evaluate_models.py --skip -j 3 -m Gruenderkrach-Font/* --summarized-re
 ```
 
 ## Training results
+We performed different workflows and approaches to show how they can be applied and that work-specific training can be a sufficient method to improve OCR results.  
+
+
 ### Real-world data
-### The source material and it font
+#### The source material and it's font
+The source material dates from 1879 to 1919 and includes reports on political events, budget allocations, legislative changes, and public votes from the region Charlottenburg a locality of Berlin. Typically for this period, these reports were written in quite modern Fraktur / Blackletter and some parts in Antiqua.
+
 
 
 ### Training with synthetic data (Gruenderkrach-Font)
@@ -95,7 +102,7 @@ python3.8 evaluate_models.py --skip -j 3 -m Gruenderkrach-Font/* --summarized-re
 The Gruenderkrach font was created by ©Philipp Poll in 2021 and licensed under the SIL Open Font License. `Gründerkrach` refers to the stock market crash of 1873, an event that shaped the decades to come. The font claims to reproduce the everyday life Frakturfont from that period, which was often used in official reports like the `charlottenburger amtsschriftum`. So the font was designed to be identical to the source material. It contains 314 glyphs including `script capital m` and `section sign`, which we would like to retrain in later trainings. Also it has a lot of additional features as alternate glyphs, contextual alternates, contextual ligatures, fractions, standard ligatures, randomize alternates, scientific inferiors, superscript, kerning and Mark positioning. 
 At this point we would like to thank Mr. Poll again for the great cooperation.   
 
-Currently there is no download option for the font.
+Currently there is no download option for the Gruenderkach-Font.
 
 #### Extract fulltext from PAGE-XML
 #### Render GT lines
@@ -110,3 +117,4 @@ You can download the font on the official homepage: [http://www.peter-wiegel.de/
 #### Extract fulltext from PAGE-XML
 #### Render GT lines
 #### Normalize GT textfiles
+
