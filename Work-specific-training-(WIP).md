@@ -1,12 +1,15 @@
 ## About
-On this page you will find information about different work-specific workflows based on the `charlottenburger-amtsschriftum dataset` with the ocr-engine tesseract. For many steps there are plenty of alternative tools. Feel free to adapt the workflow with your favorite tools.  
+On this page you will find information about different work-specific workflows based on the `charlottenburger-amtsschriftum dataset` with the ocr-engine tesseract. For many steps there are plenty of alternative tools. Feel free to adapt the workflow with your favorite tools. 
+
+We recommend the use of [virtual environments](https://docs.python.org/3/library/venv.html) for working with different Python scripts. In the following code examples we will therefore not explicitly mention this point again.
 
 ## Workflow
 
-### Create Real-world GT data
+### Create real-world GT data
 ##### 1. Normalize GT textfiles
-Either the normalization is performed on the PAGE-XML data before extracting ground truth linepairs or afterwards on the ground truth textlines. The dataset contains roman numerals, which are mostly used in the latin normalized form.  
-To normalize the PAGE-XML file via [PAGETools](https://github.com/uniwue-zpd/PAGETools)   
+Either the normalization is performed on the PAGE-XML data before extracting ground truth linepairs or afterwards on the ground truth textlines. The dataset contains roman numerals, which are mostly used in the latin normalized form.
+For ground truth textline normalization see [synthetic data](#3-Normalize-GT-textfiles).  
+Normalize the PAGE-XML file via [PAGETools](https://github.com/uniwue-zpd/PAGETools)   
 ```
 pagetools regularize -nd -r roman_digits path/to/input-folder
 ```  
@@ -18,23 +21,69 @@ pagetools extract --exclude TableRegion -ie tif  --background-mode median -paddi
 ```  
 Tip: At this point you could also modified the padding method, instead of adding a additional color area you could padded the cutting area.    
 
-### Create Synthetic GT data
+##### 3. Augment data
+Real data are already good input data, but you can increase the training success by small adaption. If grayscale images are used, either binarized or normalized versions can serve as additional input.
+
+Non-linear normalization with [nlbin](https://raw.githubusercontent.com/ocropus/ocropus4/main/ocropus/nlbin.py) and
+[fdfind](https://github.com/sharkdp/fd):
+```
+fdfind -e 'image-extension' -p '' -x python3.8 nlbin.py binarize1 {} --output {.}.bin.png 
+``` 
+
+### Create synthetic GT data
 ##### 1. Extract fulltext from PAGE-XML
 Extract fulltext with [dinglehopper](https://github.com/qurator-spk/dinglehopper) and [fdfind](https://github.com/sharkdp/fd):
 ```
 # Run this cmd in the page-xml folder
 fdfind -e xml -x  sh -c "dinglehopper-extract --textequiv-level line {} | tee {.}.txt"
 ```
-
-##### 2. Render GT lines
-
-
+##### 2. Render GT and create linepairs
+We wrote a font2gt script which uses tesseract's text2image to render the font with the fulltext and
+than crop the image line by line and extract the rendered text to produce GT linepairs. It’s also possible to do the steps manually.
+Render GT linepairs with Gruenderkrach-Font
+```
+python3.8 font2gt.py path/to/input-folder --output-dir path/to/output-folder --fonts-dir path/to/font --font Gruenderkrach
+```
 ##### 3. Normalize GT textfiles
+Since we want to recognize the roman numerals in their latin normalized form, we need to normalize the ground-truth textlines.
+Normalize textlines with [ripgrep](https://github.com/BurntSushi/ripgrep) and [fdfind](https://github.com/sharkdp/fd):
+```
+wget https://raw.githubusercontent.com/uniwue-zpd/PAGETools/f39921f8ae61f9142b6f123440fb6bc57d44f39f/pagetools/resources/rulesets/roman_digits.json
+cat roman_digits.json
+grep -o '"rule": .*' roman_digits.json | grep -o -P '(?<=rule": \[").*(?="], "type)' | while read -r line ; do fdfind -e txt -x sed -i "s/${line%\",*}/${line#* \"}/g" {}; done
+```
+##### 4. Augment data
+The synthetic GT data is too clean, so it needs some adjustment to make re-trained model work well on real data.
+The degrading_image script is based on [ocrodeg](https://github.com/NVlabs/ocrodeg) and uses random value based on a thresholded gaussian distribution.
+Augment data with the degrade_image script:
+```
+python3.8 degrade_images.py --speckle all --random-function gauss path/to/gt-linepairs-folder
+```
+### Finetuning and evaluation
+#### 1. Re-train the base model with tesstrain
+[Tesstrain](https://github.com/tesseract-ocr/tesstrain) an official tesseract repository and provides a makefile-based workflow to ease the training process for tesseract models.    
+Choosen base models:   
+[frak2021-0.905](https://ub-backup.bib.uni-mannheim.de/~stweil/tesstrain/frak2021/tessdata_best/frak2021-0.905.traineddata)   
+Start a training with (max.) 50 epochs based on frak2021 model with nohup and some timings:
+```
+cd path/to/tesstrain-mainfolder
+# The standard TARGET_ERROR_RATE stops the training automatically if a model reaches an CER of 0.01% 
+nohup time make training MODEL_NAME=Gruenderkrach-Font START_MODEL=frak2021-0.905 TESSDATA=path/to/base-model GROUND_TRUTH_DIR=path/to/gt-folder EPOCHS=50 > Gruenderkrach-Font-Training.log &
+```   
+After reaching the max epochs or target error rate, the *.checkpoints files must be converted into traineddata models.
+Converting checkpoint-files to traineddata:  
+```
+cd path/to/tesstrain-mainfolder
+make traineddata MODEL_NAME=Gruenderkrach-Font CHECKPOINT_FILES="$(find ./data/Gruenderkrach-Font -name '*.checkpoint')"
+```
 
-### Finetune and Evaluate
-#### 1. Re-train the base model with tesstrain 
 #### 2. Evaluate the re-trained models
-Due to the overfitting and other effects, you shouldn't be to sure that the model with the 
+Due to overfitting and other impacts, you shouldn't be to sure that the model with the lowest CER is really the best performing one. 
+Create a model ranking with the evaluate_models script:
+```
+# The input folder should contain images [*.png/jpg/] and corresponding *.gt.txt files
+python3.8 evaluate_models.py --skip -j 3 -m Gruenderkrach-Font/* --summarized-report path/to/report-folder/Gruenderkrach-Font.ranking path/to/input-folder
+```
 
 ## Training results
 ### Real-world data
@@ -61,5 +110,3 @@ You can download the font on the official homepage: [http://www.peter-wiegel.de/
 #### Extract fulltext from PAGE-XML
 #### Render GT lines
 #### Normalize GT textfiles
-
-
