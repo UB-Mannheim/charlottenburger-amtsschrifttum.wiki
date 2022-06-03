@@ -1,16 +1,34 @@
 ## About
-On this page you will find information about different work-specific workflows based on the `charlottenburger-amtsschriftum dataset` with the ocr-engine tesseract.
+On this page you will find information about different work-specific workflows based on the `charlottenburger-amtsschriftum dataset` with the ocr-engine tesseract. For many steps there are plenty of alternative tools. Feel free to adapt the workflow with your favorite tools.  
 
 ## Workflow
 
 ### Create Real-world GT data
-##### 1. Extract GT lines from PAGE-XML and images via [PAGETools]()
-`python3.8 extract.py `
-##### 2. Normalize GT textfiles
+##### 1. Normalize GT textfiles
+Either the normalization is performed on the PAGE-XML data before extracting ground truth linepairs or afterwards on the ground truth textlines. The dataset contains roman numerals, which are mostly used in the latin normalized form.  
+To normalize the PAGE-XML file via [PAGETools](https://github.com/uniwue-zpd/PAGETools)   
+```
+pagetools regularize -nd -r roman_digits path/to/input-folder
+```  
+##### 2. Extract GT lines from PAGE-XML and images via [PAGETools](https://github.com/uniwue-zpd/PAGETools)
+  
+```
+# First copy the image files in the page-xml folder or vice versa.
+pagetools extract --exclude TableRegion -ie tif  --background-mode median -padding (15,15,15,15) --output path/to/output-folder path/to/input-folder
+```  
+Tip: At this point you could also modified the padding method, instead of adding a additional color area you could padded the cutting area.    
 
 ### Create Synthetic GT data
 ##### 1. Extract fulltext from PAGE-XML
+Extract fulltext with [dinglehopper](https://github.com/qurator-spk/dinglehopper) and [fdfind](https://github.com/sharkdp/fd):
+```
+# Run this cmd in the page-xml folder
+fdfind -e xml -x  sh -c "dinglehopper-extract --textequiv-level line {} | tee {.}.txt"
+```
+
 ##### 2. Render GT lines
+
+
 ##### 3. Normalize GT textfiles
 
 ### Finetune and Evaluate
