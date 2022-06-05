@@ -115,6 +115,13 @@ To gain comparable data we split the gt-lines in
 100 lines - Containing 100 lines with Mark symbols in each line
 1000 lines - Containing 1000 lines with Mark symbols in each line
 3000 lines - Containing 3000 lines with 1500 lines with Mark symbols
+##### CER
+Real-world data  
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/RealData_CER_100_1000_3000_normal_sets.png" width="400">   
+Gruenderkrach   
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Gruenderkrach_CER_100_1000_3000_normal_sets.png" width="400">   
+BertholdMainzerFraktur   
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/MainzerFraktur_CER_100_1000_3000_normal_sets.png" width="400">
 
 #### 1000 lines - ZeroMark (WIP)
 Containing 1000 lines without any Mark symbol
