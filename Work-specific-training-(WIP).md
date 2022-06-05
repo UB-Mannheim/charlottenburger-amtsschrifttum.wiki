@@ -87,15 +87,12 @@ Create a model ranking with the evaluate_models script:
 python3.8 evaluate_models.py --skip -j 3 -m Gruenderkrach-Font/* --summarized-report path/to/report-folder/Gruenderkrach-Font.ranking path/to/input-folder
 ```
 
-## Training results
+## Training
 We performed different workflows and approaches to show how they can be applied and that work-specific training can be a sufficient method to improve OCR results.  
-
 
 ### Real-world data
 #### The source material and it's font
 The source material dates from 1879 to 1919 and includes reports on political events, budget allocations, legislative changes, and public votes from the region Charlottenburg a locality of Berlin. Typically for this period, these reports were written in quite modern Fraktur / Blackletter and some parts in Antiqua.
-
-
 
 ### Training with synthetic data (Gruenderkrach-Font)
 #### The font
@@ -104,17 +101,37 @@ At this point we would like to thank Mr. Poll again for the great cooperation.
 
 Currently there is no download option for the Gruenderkach-Font.
 
-#### Extract fulltext from PAGE-XML
-#### Render GT lines
-#### Normalize GT textfiles
-
 ### Training with synthetic data (BertholdMainzerFraktur-Font)
 #### The font
 The Berthold Mainzer Fraktur font was published by ©Peter Wiegel in 2019 and licensed under OFL. 
 It is a fraktur / blackletter font and contains 264 glyphs including `script capital m` and `section sign`, which we would like to retrain in later trainings. The font only resembles the source material and thus represents more the real situation when you want to do a work-specific training based on synthetic data. 
 
 You can download the font on the official homepage: [http://www.peter-wiegel.de/MainzerFraktur.html](http://www.peter-wiegel.de/MainzerFraktur.html)
-#### Extract fulltext from PAGE-XML
-#### Render GT lines
-#### Normalize GT textfiles
+
+### Results
+To gain comparable data we split the gt-lines in three sets
+
+#### 100 lines
+Containing 100 lines with Mark symbols in each line
+
+
+
+
+#### 1000 lines
+Containing 1000 lines with Mark symbols in each line
+
+#### 1000 lines
+Containing 1000 lines with Mark symbols in each line
+
+#### 1000 lines - ZeroMark (WIP)
+Containing 1000 lines without any Mark symbol
+
+#### 2000 lines - Hybridsets
+Containing 2000 lines with Mark symbols in each line from two approaches
+
+#### 2000 lines - Mixed with base model trainings data
+Containing 2000 lines with Mark symbols in each line from two approaches
+
+#### 3000 lines
+Containing 3000 lines with 1500 lines with Mark symbols
 
