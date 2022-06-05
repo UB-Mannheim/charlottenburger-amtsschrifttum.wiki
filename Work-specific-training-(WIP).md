@@ -109,29 +109,22 @@ It is a fraktur / blackletter font and contains 264 glyphs including `script cap
 You can download the font on the official homepage: [http://www.peter-wiegel.de/MainzerFraktur.html](http://www.peter-wiegel.de/MainzerFraktur.html)
 
 ### Results
-To gain comparable data we split the gt-lines in three sets
+To gain comparable data we split the gt-lines in 
 
-#### 100 lines
-Containing 100 lines with Mark symbols in each line
-
-
-
-
-#### 1000 lines
-Containing 1000 lines with Mark symbols in each line
-
-#### 1000 lines
-Containing 1000 lines with Mark symbols in each line
+#### Compare 100, 1000 and 3000 lines datasets
+100 lines - Containing 100 lines with Mark symbols in each line
+1000 lines - Containing 1000 lines with Mark symbols in each line
+3000 lines - Containing 3000 lines with 1500 lines with Mark symbols
 
 #### 1000 lines - ZeroMark (WIP)
 Containing 1000 lines without any Mark symbol
 
-#### 2000 lines - Hybridsets
-Containing 2000 lines with Mark symbols in each line from two approaches
+#### Compare 2000 lines hybrid datasets
+RealDataGruenderkrach - Containing 1000 lines of Real-world data and 1000 lines of Gruenderkrach-Font
+RealDataMainzer - Containing 1000 lines of Real-world data and 1000 lines of BertholdMainzerFraktur-Font
+GruenderkrachMainzer - Containing 1000 lines of Gruenderkrach-Font and 1000 lines of BertholdMainzerFraktur-Font 
 
 #### 2000 lines - Mixed with base model trainings data
 Containing 2000 lines with Mark symbols in each line from two approaches
 
-#### 3000 lines
-Containing 3000 lines with 1500 lines with Mark symbols
 
