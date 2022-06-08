@@ -41,7 +41,8 @@ fdfind -e xml -x  sh -c "dinglehopper-extract --textequiv-level line {} | tee {.
 ```
 ##### 2. Render GT and create linepairs
 We wrote a font2gt script which uses tesseract's text2image to render the font with the fulltext and
-than crop the image line by line and extract the rendered text to produce GT linepairs. It’s also possible to do the steps manually.
+then crop the image line by line and extract the rendered text to produce GT linepairs.
+It is also possible to do the steps manually.
 Render GT linepairs with Gruenderkrach-Font
 ```
 python3.8 font2gt.py path/to/input-folder --output-dir path/to/output-folder --fonts-dir path/to/font --font Gruenderkrach
