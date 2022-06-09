@@ -48,7 +48,7 @@ python3.8 font2gt.py path/to/input-folder --output-dir path/to/output-folder --f
 ```
 ##### 3. Normalize GT text files
 Since we want to recognize the roman numerals in their latin normalized form, we need to normalize the ground-truth textlines.
-Normalize textlines with [ripgrep](https://github.com/BurntSushi/ripgrep) and [fdfind](https://github.com/sharkdp/fd):
+Normalize text lines with [ripgrep](https://github.com/BurntSushi/ripgrep) and [fdfind](https://github.com/sharkdp/fd):
 ```
 wget https://raw.githubusercontent.com/uniwue-zpd/PAGETools/f39921f8ae61f9142b6f123440fb6bc57d44f39f/pagetools/resources/rulesets/roman_digits.json
 cat roman_digits.json
@@ -92,12 +92,11 @@ We performed different workflows and approaches to show how they can be applied 
 
 ### Real-world data
 #### The source material and it's font
-The source material dates from 1879 to 1919 and includes reports on political events, budget allocations, legislative changes, and public votes from the region Charlottenburg a locality of Berlin. Typically for this period, these reports were written in quite modern Fraktur / Blackletter and some parts in Antiqua.
+The source material dates from 1879 to 1919 and includes reports on political events, budget allocations, legislative changes, and public votes from the region of Charlottenburg (a district of Berlin). Typically for this period, these reports were written in quite modern Fraktur / Blackletter and some parts in Antiqua.
 
 ### Training with synthetic data (Gruenderkrach-Font)
 #### The font
-The Gruenderkrach font was created by ©Philipp Poll in 2021 and licensed under the SIL Open Font License. `Gründerkrach` refers to the stock market crash of 1873, an event that shaped the decades to come. The font claims to reproduce the everyday life Frakturfont from that period, which was often used in official reports like the `charlottenburger amtsschriftum`. So the font was designed to be identical to the source material. It contains 314 glyphs including `script capital m` and `section sign`, which we would like to retrain in later trainings. Also it has a lot of additional features as alternate glyphs, contextual alternates, contextual ligatures, fractions, standard ligatures, randomize alternates, scientific inferiors, superscript, kerning and Mark positioning. 
-At this point we would like to thank Mr. Poll again for the great cooperation.   
+The Gruenderkrach font was created by ©Philipp Poll in 2021 and licensed under the SIL Open Font License. `Gründerkrach` refers to the stock market crash of 1873, an event that shaped the decades to come. The font claims to reproduce the everyday life Frakturfont from that period, which was often used in official reports like the `charlottenburger amtsschriftum`. So the font was designed to be identical to the source material. It contains 314 glyphs including `script capital m` and `section sign`, which we would like to retrain in later trainings. Also it has a lot of additional features as alternate glyphs, contextual alternates, contextual ligatures, fractions, standard ligatures, randomized alternates, scientific inferiors, superscript, kerning and Mark positioning. At this point we would like to thank Mr. Poll again for the great cooperation.   
 
 Currently there is no download option for the Gruenderkach-Font.
 
@@ -109,7 +108,7 @@ It is a fraktur / blackletter font and contains 264 glyphs including `script cap
 You can download the font on the official homepage: [http://www.peter-wiegel.de/MainzerFraktur.html](http://www.peter-wiegel.de/MainzerFraktur.html)
 
 ### Results
-To gain comparable data we split the gt-lines in 
+To gain comparable data we split the GT lines in: 
 
 #### Compare 100, 1000 and 3000 lines datasets
 100 lines - Containing 100 lines with Mark symbols in each line
@@ -127,11 +126,9 @@ BertholdMainzerFraktur
 Containing 1000 lines without any Mark symbol
 
 #### Compare 2000 lines hybrid datasets
-RealDataGruenderkrach - Containing 1000 lines of Real-world data and 1000 lines of Gruenderkrach-Font
-RealDataMainzer - Containing 1000 lines of Real-world data and 1000 lines of BertholdMainzerFraktur-Font
-GruenderkrachMainzer - Containing 1000 lines of Gruenderkrach-Font and 1000 lines of BertholdMainzerFraktur-Font 
+RealDataGruenderkrach - Containing 1000 lines of real-world data and 1000 lines of synthetic Gruenderkrach-Font
+RealDataMainzer - Containing 1000 lines of real-world data and 1000 lines of synthetic BertholdMainzerFraktur-Font
+GruenderkrachMainzer - Containing 1000 lines of synthetic Gruenderkrach-Font and 1000 lines of synthetic BertholdMainzerFraktur-Font 
 
-#### 2000 lines - Mixed with base model trainings data
+#### 2000 lines - Mixed with ground truth data from our base model
 Containing 2000 lines with Mark symbols in each line from two approaches
-
-
