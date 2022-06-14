@@ -117,19 +117,50 @@ To gain comparable data we split the GT lines in:
 3000 lines - Containing 3000 lines with 1500 lines with Mark symbols
 ##### CER
 Real-world data  
-<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/RealData_CER_100_1000_3000_normal_sets.png" width="400">   
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/RealData_CER_100_1000_3000_normal_sets.png" width="300">   
 Gruenderkrach   
-<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Gruenderkrach_CER_100_1000_3000_normal_sets.png" width="400">   
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Gruenderkrach_CER_100_1000_3000_normal_sets.png" width="300">   
 BertholdMainzerFraktur   
-<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/MainzerFraktur_CER_100_1000_3000_normal_sets.png" width="400">
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/MainzerFraktur_CER_100_1000_3000_normal_sets.png" width="300">
+##### M-CER
+Real-world data  
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/RealData_M-CER_100_1000_3000_normal_sets.png" width="300">   
+Gruenderkrach   
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Gruenderkrach_M-CER_100_1000_3000_normal_sets.png" width="300">   
+BertholdMainzerFraktur   
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/MainzerFraktur_M-CER_100_1000_3000_normal_sets.png" width="300">
 
 #### 1000 lines - ZeroMark (WIP)
 Containing 1000 lines without any Mark symbol
+Basemodel: GT4HistOCR
+##### CER  
+Zeromark data with different data augmentation modifications (Binarized, grayscale normalized or nothing)   
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/RealData_Zeromark_CER.png" width="400">  
 
 #### Compare 2000 lines hybrid datasets
 RealDataGruenderkrach - Containing 1000 lines of real-world data and 1000 lines of synthetic Gruenderkrach-Font
 RealDataMainzer - Containing 1000 lines of real-world data and 1000 lines of synthetic BertholdMainzerFraktur-Font
-GruenderkrachMainzer - Containing 1000 lines of synthetic Gruenderkrach-Font and 1000 lines of synthetic BertholdMainzerFraktur-Font 
+GruenderkrachMainzer - Containing 1000 lines of synthetic Gruenderkrach-Font and 1000 lines of synthetic BertholdMainzerFraktur-Font
+##### CER 
+HybridDatasets  
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/HybridDatasets_CER.png" width="400">  
+##### M-CER
+HybridDatasets  
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/HybridDatasets_M-CER.png" width="400">
 
 #### 2000 lines - Mixed with ground truth data from our base model
 Containing 2000 lines with Mark symbols in each line from two approaches
+##### CER
+Real-world data  
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Real&BasemodelData_CER.png" width="300">   
+Gruenderkrach  
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Gruenderkrach&BasemodelData_CER.png" width="300">   
+BertholdMainzerFraktur  
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/MainzerFraktur&BasemodelData_CER.png" width="300">
+##### M-CER
+Real-world data  
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Real&BasemodelData_M-CER.png" width="300">   
+Gruenderkrach  
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Gruenderkrach&BasemodelData_M-CER.png" width="300">   
+BertholdMainzerFraktur  
+<img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/MainzerFraktur&BasemodelData_M-CER.png" width="300">
