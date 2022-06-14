@@ -48,7 +48,7 @@ Render GT line pairs with Gruenderkrach-Font:
 python3.8 font2gt.py path/to/input-folder --output-dir path/to/output-folder --fonts-dir path/to/font --font Gruenderkrach
 ```
 ##### 3. Normalize GT text files
-Since we want to recognize the roman numerals in their latin normalized form (e.g. Ⅰ (U+2160) --> I (U+0049)), we need to normalize the ground-truth textlines.
+Since we want to recognize the roman numerals in their latin normalized form (e.g. Ⅰ (U+2160) → I (U+0049)), we need to normalize the ground-truth textlines.
 Normalize text lines with [ripgrep](https://github.com/BurntSushi/ripgrep) and [fdfind](https://github.com/sharkdp/fd):
 ```
 wget https://raw.githubusercontent.com/uniwue-zpd/PAGETools/f39921f8ae61f9142b6f123440fb6bc57d44f39f/pagetools/resources/rulesets/roman_digits.json
