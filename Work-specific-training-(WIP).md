@@ -11,7 +11,8 @@ We recommend the use of [Python's virtual environments](https://docs.python.org/
 ##### 1. Normalize GT text files
 Either the normalization is performed on the PAGE-XML data before extracting ground truth line pairs or afterwards on the ground truth text lines. The dataset contains roman numerals, which are mostly used in the latin normalized form.
 For ground truth text line normalization see [synthetic data](#3-Normalize-GT-textfiles).  
-Normalize the PAGE-XML file via [PAGETools](https://github.com/uniwue-zpd/PAGETools)   
+
+Normalize the PAGE-XML file via [PAGETools](https://github.com/uniwue-zpd/PAGETools):   
 ```
 pagetools regularize -nd -r roman_digits path/to/input-folder
 ```  
