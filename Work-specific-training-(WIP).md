@@ -136,7 +136,7 @@ BertholdMainzerFraktur
 In addition to the data sets mentioned above we created more sets to further compare our training results.
 
 #### 1. ZeroMark data set (1000 lines) (WIP) 
-* Containing 1000 lines without any Mark symbol (Basemodel: GT4HistOCR)
+* Containing 1000 lines without any Mark symbol (Base model: GT4HistOCR)
 
 ##### CER  
 Zeromark data with different data augmentation modifications (Binarized, grayscale normalized or nothing)   
