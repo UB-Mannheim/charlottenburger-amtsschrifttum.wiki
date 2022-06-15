@@ -116,6 +116,24 @@ To gain comparable data we split the GT lines into the following data sets:
 * MEDIUM (1000 lines): containing 1000 lines with Mark symbols in each line
 * LARGE (3000 lines): containing 3000 lines with 1500 lines with Mark symbols
 
+##### Table 
+| **Dataset** | **CER (%)** | **M-CER (%)** | 
+|---|---:|---:|
+| **Basemodel** | | |
+| frak2021 | 1.91 | 100 |
+| **Real-world** | | |
+| Small+ (100 Lines) | 1.10 | 25.40 |
+| Medium+  (1000 Lines) |  1.02  | 0.00 | 
+| Large+ (3000 Lines) | 0.61  | 0.00  |
+| **Gruenderkrach** | | |
+| Small+ (100 Lines) | 1.63  | 9.00 | 
+| Medium+  (1000 Lines) |   1.30  | 3.25 |
+| Large+ (3000 Lines) |  1.53  | 6.00 |
+| **BertholdMainzerFraktur** | | |
+| Small+ (100 Lines) | 1.98  | 97.20  |
+| Medium+  (1000 Lines) |  1.57  | 11.06 |
+| Large+ (3000 Lines) | 1.61  | 22.60 |
+
 #### CER (overall)
 Real-world data  
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/RealData_CER_100_1000_3000_normal_sets.png" width="300">   
@@ -138,6 +156,20 @@ In addition to the data sets mentioned above we created more sets to further com
 #### 1. ZeroMark data set (1000 lines) (WIP) 
 * Containing 1000 lines without any Mark symbol (Base model: GT4HistOCR)
 
+##### Table 
+| **Dataset** | **CER (%)** | **M-CER (%)** | 
+|---|---:|---:|
+| **Basemodel** | | |
+| GT4HistOCR | 7.75 | 100 |
+| **Zeromark datasets** | | |
+| Only-Bin-Zeromark (1000 Lines) | 2.37 | 100 |
+| Only-Nrm-Zeromark (1000 Lines) | 2.07 | 100 |
+| GT-Zeromark (1000 Lines) | 2.00 | 100 |
+| GT-Bin-Zeromark (2000 Lines) | 1.77 | 100 |
+| GT-Nrm-Zeromark (2000 Lines) | 1.95 | 100 |
+| GT-Bin-Nrm-Zeromark (3000 Lines)| 1.97 | 100 |
+
+
 ##### CER  
 Zeromark data with different data augmentation modifications (Binarized, grayscale normalized or nothing)   
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/RealData_Zeromark_CER.png" width="400">  
@@ -146,6 +178,17 @@ Zeromark data with different data augmentation modifications (Binarized, graysca
 * RealDataGruenderkrach: containing 1000 lines of real-world data and 1000 lines of synthetic Gruenderkrach-Font
 * RealDataMainzer: containing 1000 lines of real-world data and 1000 lines of synthetic BertholdMainzerFraktur-Font
 * GruenderkrachMainzer: containing 1000 lines of synthetic Gruenderkrach-Font and 1000 lines of synthetic BertholdMainzerFraktur-Font
+
+##### Table 
+| **Dataset** | **CER (%)** | **M-CER (%)** | 
+|---|---:|---:|
+| **Basemodel** | | |
+| frak2021 | 1.91 | 100 |
+| **Hybrid datasets** | | |
+| Reale&GruendkrachFontGT (2000 Lines) | 1.08 | 0 |
+| Reale&MainzerFrakturFontGT (2000 Lines | 0.91 | 0 |
+| GruenderkrachFont&MainzerFrakturFont (2000 Lines)  | 1.27 | 1.0 |
+
 
 ##### CER (overall)
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/HybridDatasets_CER.png" width="400">  
@@ -157,6 +200,24 @@ Zeromark data with different data augmentation modifications (Binarized, graysca
 * SMALL+ (200 lines):  containing 100 GT lines with Mark symbols in each line + 100 GT lines of our base model
 * MEDIUM+ (2000 lines): containing 1000 GT lines with Mark symbols in each line + 1000 GT lines of our base model
 * LARGE+ (3000 lines): containing 1500 GT lines with Mark symbols in each line + 1500 GT lines of our base model
+
+##### Table 
+| **Dataset** | **CER (%)** | **M-CER (%)** | 
+|---|---:|---:|
+| **Basemodel** | | |
+| frak2021 | 1.91 | 100 |
+| **Real-world** | | |
+| Small+ (200 Lines) | 1.08 | 1.92 |
+| Medium+  (2000 Lines) |  0.83  | 0.00 | 
+| Large+ (3000 Lines) | 0.72  | 0.00  |
+| **Gruenderkrach** | | |
+| Small+ (200 Lines) | 1.68 | 63.40 |
+| Medium+  (2000 Lines) |   1.06  | 7.70 |
+| Large+ (3000 Lines) |  1.21  | 21.90 |
+| **BertholdMainzerFraktur** | | |
+| Small+ (200 Lines) | 1.76 | 62.99 |
+| Medium+  (2000 Lines) |  0.97  |16.80 |
+| Large+ (3000 Lines) | 0.74  | 8.66 |
 
 ##### CER (overall)
 Real-world data  
