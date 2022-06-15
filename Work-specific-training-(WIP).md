@@ -1,5 +1,5 @@
 ## About
-On this page you will find information about different work-specific workflows based on the `charlottenburger-amtsschriftum dataset` with the ocr-engine tesseract. For many steps there are plenty of alternative tools. Feel free to adapt the workflow with your favorite ones. 
+On this page you will find information about different work-specific workflows based on the `charlottenburger-amtsschriftum dataset` with the ocr-engine [Tesseract](https://github.com/tesseract-ocr/tesseract). For many steps there are plenty of alternative tools. Feel free to adapt the workflow with your favorite ones. 
 
 The base models already perform very well on the source material, but among other things the currency symbols like the mark symbol (ℳ) are not recognized. This circumstance, as well as the opportunity to have a synthetic font that exactly matches the source material, makes it possible to perform and compare different work-specific training workflows.
 
@@ -25,7 +25,7 @@ pagetools extract --exclude TableRegion -ie tif  --background-mode median -paddi
 Tip: At this point you could also modify the padding method. Instead of adding an additional color area you could pad the cutting area.    
 
 ##### 3. Augment data
-Real data are already good input data, but you can increase the training success by a small adaption. If grayscale images are used, either binarized or normalized versions can serve as additional input.
+Real-world data is already good input data, but you can increase the training success by a small adaption. If grayscale images are used, either binarized or normalized versions can serve as additional input.
 
 Non-linear normalization with [nlbin](https://raw.githubusercontent.com/ocropus/ocropus4/main/ocropus/nlbin.py) and
 [fdfind](https://github.com/sharkdp/fd):
@@ -65,8 +65,8 @@ python3.8 degrade_images.py --speckle all --random-function gauss path/to/gt-lin
 ```
 ### Finetuning and evaluation
 #### 1. Re-train the base model with tesstrain
-[Tesstrain](https://github.com/tesseract-ocr/tesstrain) is an official tesseract repository and provides a makefile-based workflow to ease the training process for tesseract models.    
-Choosen base models: [frak2021-0.905](https://ub-backup.bib.uni-mannheim.de/~stweil/tesstrain/frak2021/tessdata_best/frak2021-0.905.traineddata)   
+[Tesstrain](https://github.com/tesseract-ocr/tesstrain) is an official tesseract repository and provides a makefile-based workflow to ease the training process for tesseract models. For our tests we chose the following base model, which we want to finetune: [frak2021-0.905](https://ub-backup.bib.uni-mannheim.de/~stweil/tesstrain/frak2021/tessdata_best/frak2021-0.905.traineddata)   
+
 Start a training with (max.) 50 epochs based on frak2021 model with nohup and some timings:
 ```
 cd path/to/tesstrain-mainfolder
@@ -89,7 +89,7 @@ python3.8 evaluate_models.py --skip -j 3 -m Gruenderkrach-Font/* --summarized-re
 ```
 
 ## Training
-We performed different workflows and approaches to show how they can be applied and that work-specific training can be a sufficient method to improve OCR results.  
+We used different workflow approaches to test how they perform and to confirm, that work-specific training can be a useful tool to improve OCR results.  
 
 ### Real-world data
 #### The source material and it's font
@@ -108,21 +108,23 @@ It is a fraktur / blackletter font and contains 264 glyphs including `script cap
 
 You can download the font on the official homepage: [http://www.peter-wiegel.de/MainzerFraktur.html](http://www.peter-wiegel.de/MainzerFraktur.html)
 
-### Results
-To gain comparable data we split the GT lines in: 
+## Results
+To gain comparable data we split the GT lines into the following data sets: 
 
-#### Compare 100, 1000 and 3000 lines datasets
-100 lines - Containing 100 lines with Mark symbols in each line
-1000 lines - Containing 1000 lines with Mark symbols in each line
-3000 lines - Containing 3000 lines with 1500 lines with Mark symbols
-##### CER
+### Ground truth data sets
+* SMALL (100 lines): containing 100 lines with Mark symbols in each line
+* MEDIUM (1000 lines): containing 1000 lines with Mark symbols in each line
+* LARGE (3000 lines): containing 3000 lines with 1500 lines with Mark symbols
+
+#### CER (overall)
 Real-world data  
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/RealData_CER_100_1000_3000_normal_sets.png" width="300">   
 Gruenderkrach   
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Gruenderkrach_CER_100_1000_3000_normal_sets.png" width="300">   
 BertholdMainzerFraktur   
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/MainzerFraktur_CER_100_1000_3000_normal_sets.png" width="300">
-##### M-CER
+
+#### CER (ℳ)
 Real-world data  
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/RealData_M-CER_100_1000_3000_normal_sets.png" width="300">   
 Gruenderkrach   
@@ -130,34 +132,41 @@ Gruenderkrach
 BertholdMainzerFraktur   
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/MainzerFraktur_M-CER_100_1000_3000_normal_sets.png" width="300">
 
-#### 1000 lines - ZeroMark (WIP)
-Containing 1000 lines without any Mark symbol
-Basemodel: GT4HistOCR
+### Additional training sets & results
+In addition to the data sets mentioned above we created more sets to further compare our training results.
+
+#### 1. ZeroMark data set (1000 lines) (WIP) 
+* Containing 1000 lines without any Mark symbol (Basemodel: GT4HistOCR)
+
 ##### CER  
 Zeromark data with different data augmentation modifications (Binarized, grayscale normalized or nothing)   
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/RealData_Zeromark_CER.png" width="400">  
 
-#### Compare 2000 lines hybrid datasets
-RealDataGruenderkrach - Containing 1000 lines of real-world data and 1000 lines of synthetic Gruenderkrach-Font
-RealDataMainzer - Containing 1000 lines of real-world data and 1000 lines of synthetic BertholdMainzerFraktur-Font
-GruenderkrachMainzer - Containing 1000 lines of synthetic Gruenderkrach-Font and 1000 lines of synthetic BertholdMainzerFraktur-Font
-##### CER 
-HybridDatasets  
+#### 2. Hybrid data sets (2000 lines)
+* RealDataGruenderkrach: containing 1000 lines of real-world data and 1000 lines of synthetic Gruenderkrach-Font
+* RealDataMainzer: containing 1000 lines of real-world data and 1000 lines of synthetic BertholdMainzerFraktur-Font
+* GruenderkrachMainzer: containing 1000 lines of synthetic Gruenderkrach-Font and 1000 lines of synthetic BertholdMainzerFraktur-Font
+
+##### CER (overall)
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/HybridDatasets_CER.png" width="400">  
-##### M-CER
-HybridDatasets  
+
+##### CER (ℳ)
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/HybridDatasets_M-CER.png" width="400">
 
-#### 2000 lines - Mixed with ground truth data from our base model
-Containing 2000 lines with Mark symbols in each line from two approaches
-##### CER
+#### 3. Enhanced GT (mixed with ground truth data from our base model)
+* SMALL+ (200 lines):  containing 100 GT lines with Mark symbols in each line + 100 GT lines of our base model
+* MEDIUM+ (2000 lines): containing 1000 GT lines with Mark symbols in each line + 1000 GT lines of our base model
+* LARGE+ (3000 lines): containing 1500 GT lines with Mark symbols in each line + 1500 GT lines of our base model
+
+##### CER (overall)
 Real-world data  
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Real&BasemodelData_CER.png" width="300">   
 Gruenderkrach  
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Gruenderkrach&BasemodelData_CER.png" width="300">   
 BertholdMainzerFraktur  
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/MainzerFraktur&BasemodelData_CER.png" width="300">
-##### M-CER
+
+##### CER (ℳ)
 Real-world data  
 <img src="https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/blob/main/assets/images/results/Real&BasemodelData_M-CER.png" width="300">   
 Gruenderkrach  
