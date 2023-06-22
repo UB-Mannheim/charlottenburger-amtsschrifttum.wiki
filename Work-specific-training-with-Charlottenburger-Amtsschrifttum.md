@@ -59,7 +59,7 @@ grep -o '"rule": .*' roman_digits.json | grep -o -P '(?<=rule": \[").*(?="], "ty
 The synthetic GT data is too clean, so it needs some adjustments in order to make our finetuned model perform well on real data.
 The degrading_image script is based on [ocrodeg](https://github.com/NVlabs/ocrodeg) and uses random values based on a thresholded gaussian distribution.
 
-Augment data with the degrade_image script:
+Augment data with the [degrade_image](https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum/tree/main/scripts/degrade_images/degrade_images.py) script:
 ```
 python3.8 degrade_images.py --speckle all --random-function gauss path/to/gt-linepairs-folder
 ```
