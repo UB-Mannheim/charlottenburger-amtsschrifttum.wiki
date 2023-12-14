@@ -14,13 +14,13 @@ For ground truth text line normalization see [synthetic data](#3-Normalize-GT-te
 
 Normalize the PAGE-XML file via [PAGETools](https://github.com/uniwue-zpd/PAGETools):   
 ```
-pagetools regularize -nd -r roman_digits path/to/input-folder
+pagetools regularize -nd -r roman_digits data/*/GT-PAGE/*.xml
 ```  
 ##### 2. Extract GT lines from PAGE-XML and images via [PAGETools](https://github.com/uniwue-zpd/PAGETools)
   
 ```
 # First copy the image files in the page-xml folder or vice versa.
-pagetools extract --exclude TableRegion -ie tif  --background-mode median -padding (15,15,15,15) --output path/to/output-folder path/to/input-folder
+pagetools extract --exclude TableRegion -ie tif  --background-mode median --padding 15,15,15,15 --output path/to/output-folder data/*/GT-PAGE/*.xml
 ```  
 Tip: At this point you could also modify the padding method. Instead of adding an additional color area you could pad the cutting area.    
 
