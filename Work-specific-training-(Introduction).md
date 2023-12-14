@@ -34,5 +34,5 @@ The base model should already recognize the majority of the characters of the ch
 5. Normalize text if needed (e.g. Roman numerals → Latin characters)
 ### Real-world ground truth
 1. Select a suitable text input containing the special characters that are missing in your base model and should be trained
-2. Create a transcription of your text input (e.g. by using Transkribus or Aletheia)
+2. Create a transcription of your text input (e.g. by using Transkribus, Aletheia, LAREX or eScriptorium)
 3. Create line pairs (text / image)
