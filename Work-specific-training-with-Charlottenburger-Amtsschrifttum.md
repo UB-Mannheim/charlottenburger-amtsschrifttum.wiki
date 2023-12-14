@@ -92,7 +92,7 @@ python3.8 evaluate_models.py --skip -j 3 -m Gruenderkrach-Font/* --summarized-re
 We used different workflow approaches to test how they perform and to confirm, that work-specific training can be a useful tool to improve OCR results.  
 
 ### Real-world data
-#### The source material and it's font
+#### The source material and its font
 The source material dates from 1879 to 1919 and includes reports on political events, budget allocations, legislative changes, and public votes from the region of Charlottenburg (a district of Berlin). Typically for this period, these reports were written in quite modern Fraktur / Blackletter and some parts in Antiqua.
 
 ### Training with synthetic data (Gruenderkrach-Font)
